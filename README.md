@@ -218,7 +218,7 @@ Example:
 
 ```python
 def generate_randomized_full_name(fullname: str) -> str:
-    return f"{fullname}{''.join(random.choices(string.ascii_letters, k=3))}"
+    return f"{fullname}{''.join(random.choices(string.ascii_letters, k=6))}"
 ```
 
 Unique email addresses are also generated so that repeated test runs do not fail because an account already exists.
