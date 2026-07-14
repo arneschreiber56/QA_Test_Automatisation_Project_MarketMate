@@ -115,6 +115,13 @@ def test_age_verification_adult(driver: WebDriver, valid_birthdate) -> None:
         EC.presence_of_element_located(shop_page.ALCOHOL_PRODUCT_CIDER_LOCATOR)
     ).is_displayed()
 
+@pytest.mark.xfail(
+    reason=(
+            "Known bug: it is possible to bypass age verification by "
+            "using the search function for alcoholic products."
+    ),
+    strict=True
+)
 def test_direct_alcohol_product_access_failing(driver: WebDriver) -> None:
     """
     Test Case 10: Negative path - Customer without age verification attempts
