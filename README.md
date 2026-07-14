@@ -247,7 +247,6 @@ Typical dependencies:
 selenium
 pytest
 pytest-html
-pytest-metadata
 ```
 
 ---
