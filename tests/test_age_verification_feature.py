@@ -7,7 +7,6 @@ test cases defined in the test analysis documentation.
 """
 
 import pytest
-from time import sleep as sleep
 
 from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.webdriver import WebDriver
@@ -100,15 +99,12 @@ def test_age_verification_adult(driver: WebDriver, valid_birthdate) -> None:
     # Step 2: Confirm the Age Verification Request and enter the birthdate for an
     # underage person and confirm:
     shop_page.enter_birthdate(valid_birthdate)
-    sleep(1)
     shop_page.confirm_birthdate()
-    sleep(1)
-
+    
     # Step 3: Show the alcoholic products at the Shop Page by clicking on the
     # alcohol category navigation link.
     shop_page.open_alcohol_category()
-    sleep(1)
-
+    
     # Step 4: Confirm that the alcoholic products section is displayed and
     # alcoholic products are visible:
     assert WebDriverWait(driver, 10).until(
